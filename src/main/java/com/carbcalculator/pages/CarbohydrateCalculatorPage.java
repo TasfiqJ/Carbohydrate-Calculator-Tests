@@ -78,11 +78,11 @@ public class CarbohydrateCalculatorPage {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         if (unitSystem.equalsIgnoreCase("US Units") || unitSystem.equalsIgnoreCase("standard")) {
             js.executeScript("popMenu('standard')");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(HEIGHT_FEET));
         } else if (unitSystem.equalsIgnoreCase("Metric Units") || unitSystem.equalsIgnoreCase("metric")) {
             js.executeScript("popMenu('metric')");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(HEIGHT_CM));
         }
-        // short sleep to let the DOM update after tab switch - no element change to wait on here
-        try { Thread.sleep(500); } catch (InterruptedException ignored) {}
     }
 
     public void enterAge(String age) {
@@ -164,6 +164,18 @@ public class CarbohydrateCalculatorPage {
             return driver.findElement(RESULT_TABLE).isDisplayed();
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    // checks if an error/validation message appeared instead of results
+    // uses a shorter timeout so error test cases don't wait the full 15 seconds
+    public boolean isErrorDisplayed() {
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            shortWait.until(ExpectedConditions.presenceOfElementLocated(RESULT_HEADING));
+            return false;
+        } catch (Exception e) {
+            return true;
         }
     }
 

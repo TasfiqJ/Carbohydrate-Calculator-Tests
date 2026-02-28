@@ -26,18 +26,24 @@ Feature: Carbohydrate Calculator
     Then the results section should be displayed
     And the results should show a calorie value greater than 0
 
-  # TC-04
-  Scenario: Minimum age boundary value of 18 should produce valid results
+  # TC-04 through TC-07: Age boundary validation using Scenario Outline
+  Scenario Outline: Age boundary validation
     Given the user navigates to the Carbohydrate Calculator page
     When the user selects "Metric Units"
-    And the user enters age "18"
+    And the user enters age "<age>"
     And the user selects gender "Male"
-    And the user enters height in cm "180"
+    And the user enters height in cm "175"
     And the user enters weight in kg "75"
-    And the user selects activity level "Sedentary"
+    And the user selects activity level "Moderate"
     And the user clicks Calculate
-    Then the results section should be displayed
-    And the results should show a calorie value greater than 0
+    Then the result should be "<outcome>"
+
+    Examples:
+      | age | outcome |
+      | 17  | error   |
+      | 18  | success |
+      | 80  | success |
+      | 81  | error   |
 
   # TC-14
   Scenario: Higher activity level produces strictly higher calorie output

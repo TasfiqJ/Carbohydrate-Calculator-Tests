@@ -112,6 +112,20 @@ public class CarbohydrateCalculatorSteps {
                 actualCalories > minCalories);
     }
 
+    // --- outcome verification for Scenario Outline (TC-04 through TC-07) ---
+
+    @Then("the result should be {string}")
+    public void theResultShouldBe(String outcome) {
+        initDriver();
+        if (outcome.equalsIgnoreCase("success")) {
+            assertTrue("Expected results to be displayed for valid input",
+                    calculatorPage.isResultDisplayed());
+        } else {
+            assertTrue("Expected an error for invalid input",
+                    calculatorPage.isErrorDisplayed());
+        }
+    }
+
     // --- unit switching verification steps (TC-17) ---
 
     @Then("the height fields should show feet and inches")
