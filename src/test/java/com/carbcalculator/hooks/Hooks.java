@@ -19,6 +19,7 @@ public class Hooks {
     private static WebDriver driver;
 
     // starts a new chrome browser before each test scenario
+    // when CI=true (set automatically by GitHub Actions), runs headless
     @Before
     public void setUp() {
         WebDriverManager.chromedriver().setup();
@@ -26,6 +27,13 @@ public class Hooks {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+
+        if ("true".equals(System.getenv("CI"))) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--window-size=1920,1080");
+        }
 
         driver = new ChromeDriver(options);
     }
