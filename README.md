@@ -9,7 +9,12 @@ Make sure you have Java 17+ and Maven installed, then:
 ```
 mvn clean test
 ```
+or 
 
+Click the Github Action Tab:
+```
+https://github.com/TasfiqJ/Carbohydrate-Calculator-Tests/actions 
+```
 ## Tests
 
 - TC-01: Male with US Units calculation
